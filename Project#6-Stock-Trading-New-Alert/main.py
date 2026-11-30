@@ -45,9 +45,9 @@ data_list = [value for (key, value) in data.items()]
 print(data_list[0])  
 
 if difference > 0:
-    print (f"TSLA: 🔺{differnce}%")
+    print (f"TSLA: 🔺{difference}%")
 else:
-    print (f"TSLA: 🔻{differnce}%")
+    print (f"TSLA: 🔻{difference}%")
 
 ## prints the daily stock data for the date "2026-11-17" from the data dictionary. 
 ## The data dictionary contains the daily stock data for TSLA, and the key "2026-11-17" corresponds to the specific date for which we want to retrieve the stock data.

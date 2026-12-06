@@ -42,12 +42,31 @@ data_list = [value for (key, value) in data.items()]
 # so data_list[0] is always the newest trading day and data_list[1] is the one before
 # (weekends and holidays are skipped automatically)
 
-print(data_list[0])  
+print(data_list[0])
+
+yesterday_closing_price = float(data_list[0]["4. close"])
+day_before_yesterday_closing_price = float(data_list[1]["4. close"])
+# each day's prices is a dictionary like {"1. open": "...", "2. high": "...", "3. low": "...", "4. close": "...", "5. volume": "..."}
+# ["4. close"] grabs the closing price, which the API sends as a string, so float() turns it into a number we can do math with
+
+difference = yesterday_closing_price - day_before_yesterday_closing_price
+# positive = the stock went up, negative = the stock went down
+
+percentage_difference = round((difference / day_before_yesterday_closing_price) * 100, 2)
+# divides the change by the older price to get how big the move was compared to where it started, then * 100 to make it a percent
+# round(..., 2) keeps 2 decimal places, e.g. 3.14159 -> 3.14
 
 if difference > 0:
+<<<<<<< Updated upstream
     print (f"TSLA: 🔺{difference}%")
 else:
     print (f"TSLA: 🔻{difference}%")
+=======
+    print (f"TSLA: 🔺{percentage_difference}%")
+else:
+    print (f"TSLA: 🔻{abs(percentage_difference)}%")
+# abs() drops the minus sign since the 🔻 already shows it went down
+>>>>>>> Stashed changes
 
 ## prints the daily stock data for the date "2026-11-17" from the data dictionary. 
 ## The data dictionary contains the daily stock data for TSLA, and the key "2026-11-17" corresponds to the specific date for which we want to retrieve the stock data.

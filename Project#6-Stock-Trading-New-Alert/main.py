@@ -57,16 +57,10 @@ percentage_difference = round((difference / day_before_yesterday_closing_price) 
 # round(..., 2) keeps 2 decimal places, e.g. 3.14159 -> 3.14
 
 if difference > 0:
-<<<<<<< Updated upstream
-    print (f"TSLA: 🔺{difference}%")
-else:
-    print (f"TSLA: 🔻{difference}%")
-=======
     print (f"TSLA: 🔺{percentage_difference}%")
 else:
     print (f"TSLA: 🔻{abs(percentage_difference)}%")
 # abs() drops the minus sign since the 🔻 already shows it went down
->>>>>>> Stashed changes
 
 ## prints the daily stock data for the date "2026-11-17" from the data dictionary. 
 ## The data dictionary contains the daily stock data for TSLA, and the key "2026-11-17" corresponds to the specific date for which we want to retrieve the stock data.

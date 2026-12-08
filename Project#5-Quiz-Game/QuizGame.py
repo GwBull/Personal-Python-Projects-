@@ -43,6 +43,5 @@ def print_question_bank():
         print(question.text)
         print(question.answer)
     ## this prints the question text and correct answer for each question object in the question_bank list so that we can see what questions we have created
-    ## item is 
 
 print_question_bank()

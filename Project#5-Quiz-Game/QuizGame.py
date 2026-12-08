@@ -23,11 +23,11 @@ question_bank = []
 for question in question_data:
     ## this gets the question text and answer from the question_data list and creates a new question object
     ## this loop goes through the whole dictionary in the question_data list and creates a new question object for each question
-    question_text = question["question"]
+    question_text = question["text"]
     ## this gets the question from the question_data list and creates a new question object that we can use in the quiz game
     ## from the other file question_model.py
     ## the dictionary in that file is called question data and it contains the question text and the correct answer
-    question_answer = question["correct_answer"]
+    question_answer = question["answer"]
     ## this creates a new question object using the question text and correct answer
     ## it knows the naser becasue in the question_model.py file we created a class called question that takes in the question text and correct answer as parameters
     ## for example "What is the capital of France?" and "Paris" are the question text and correct answer respectively

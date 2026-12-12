@@ -16,6 +16,7 @@ class QuizBrain:
         user_answer = input(f"Q.{self.question_number}: {current.text} (True/False): ")
         self.check_answer(user_answer, current.answer)
     ## gets the current question from the question list and increments the question number by 1
+    ## then it asks the user for their answer and checks if it's correct by calling the check_answer method
 
     def check_answer(self, user_answer, correct_answer):
         if user_answer.lower() == correct_answer.lower():

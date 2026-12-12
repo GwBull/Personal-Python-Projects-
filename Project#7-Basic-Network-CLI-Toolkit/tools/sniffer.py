@@ -44,7 +44,7 @@ def start_sniffer():
     print(f"Stopped. Captured {packet_count} packets.")
 
 
-## this only runs if you start this file on its own with py sniffer.py
+## this only runs if you start this file on its own with py tools/sniffer.py
 ## it doesnt run when Main.py imports it
 if __name__ == "__main__":
     start_sniffer()

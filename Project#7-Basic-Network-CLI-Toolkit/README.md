@@ -10,6 +10,7 @@ A beginner command-line network toolkit in Python. A menu lets you pick a tool, 
 |---|------|--------------|----------------------|
 | 1 | **Packet sniffer** | Captures live network traffic with scapy and prints a numbered one-line summary of each packet until you press Ctrl+C | Yes |
 | 2 | **Port scanner** | Checks a short list of well-known ports on a host and says which are open | No |
+| 3 | **Network scanner** 🚧 | Will find the devices on my local network (I'm writing this one myself) | – |
 
 ## Example
 
@@ -17,6 +18,7 @@ A beginner command-line network toolkit in Python. A menu lets you pick a tool, 
 === Network Toolkit ===
 1. Packet sniffer
 2. Port scanner
+3. Network scanner
 0. Quit
 Choose an option: 2
 Host to scan (press Enter for this computer):
@@ -24,6 +26,10 @@ Host to scan (press Enter for this computer):
 Scanning 127.0.0.1...
 Port 21 (FTP) is closed
 Port 22 (SSH) is closed
+Port 23 (Telnet) is closed
+Port 25 (SMTP) is closed
+Port 53 (DNS) is closed
+Port 55 (SMTP) is closed
 Port 80 (HTTP) is closed
 Port 135 (Windows) is OPEN
 Port 443 (HTTPS) is closed
@@ -45,14 +51,20 @@ Stopped. Captured 3 packets.
 
 ```
 Project#7-Basic-Network-CLI-Toolkit/
-├── Main.py            # the menu – start here
-├── sniffer.py         # tool 1: packet sniffer
-├── port_scanner.py    # tool 2: port scanner
-├── requirements.txt   # libraries the project needs
-├── PLAN.md            # ideas for next steps
-├── TESTS/             # my practice scripts
-└── README.md          # this file
+├── Main.py                # the menu – start here
+├── README.md              # this file
+├── requirements.txt       # libraries the project needs
+├── tools/                 # one file for each tool
+│   ├── sniffer.py         # tool 1: packet sniffer
+│   ├── port_scanner.py    # tool 2: port scanner
+│   └── Scanner.py         # tool 3: network scanner (in progress)
+├── docs/
+│   └── PLAN.md            # ideas for next steps
+└── TESTS/
+    └── TESTSCAPY.py       # my practice scripts
 ```
+
+`Main.py`, `README.md` and `requirements.txt` stay in the main folder. `Main.py` is the file you run, GitHub shows the README on the folder's page, and `pip` looks for `requirements.txt` there. Everything else lives in its own folder. `Main.py` imports each tool from the `tools` folder, for example `from tools.sniffer import start_sniffer`.
 
 ## Setup (Windows)
 
@@ -81,7 +93,7 @@ Pick a tool by typing its number. Press **Ctrl+C** to stop the packet sniffer an
 The packet sniffer also runs on its own:
 
 ```
-py sniffer.py
+py tools/sniffer.py
 ```
 
 ## How it works
@@ -95,5 +107,5 @@ py sniffer.py
 - What a network packet is (IP addresses, ports, TCP vs UDP)
 - Using a library (scapy) and a callback function
 - Sockets and how a port scan works
-- Splitting a program into files and importing functions
+- Splitting a program into files and folders, and importing functions from them
 - Menus with `while True`, `match`/`case` and `break`

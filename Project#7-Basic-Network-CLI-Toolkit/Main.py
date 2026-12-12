@@ -2,11 +2,13 @@
 ## run it in an administrator terminal because the packet sniffer needs admin rights
 
 ## this gets the start function for each tool from its own file
-## from port_scanner means the port_scanner.py file and import start_port_scanner is the function inside it
+## all the tools are in the tools folder so we write tools. before the file name
+## from tools.port_scanner means the port_scanner.py file in the tools folder
+## and import start_port_scanner is the function inside it
 ## this keeps Main.py short because each tool lives in its own file
-from port_scanner import start_port_scanner
-from sniffer import start_sniffer
-from Scanner import start_network_scanner
+from tools.port_scanner import start_port_scanner
+from tools.sniffer import start_sniffer
+from tools.Scanner import start_network_scanner
 
 ## the logo that prints when the program starts
 ## the r before the quotes stops python reading the backslashes as special characters
@@ -45,13 +47,13 @@ while True:
     match choice:
         ## each case runs the start function for that tool
         ## when the tool finishes it comes back here and the loop shows the menu again
-        ## 1 runs the packet sniffer from sniffer.py
+        ## 1 runs the packet sniffer from tools/sniffer.py
         case "1":
             start_sniffer()
-        ## 2 runs the port scanner from port_scanner.py
+        ## 2 runs the port scanner from tools/port_scanner.py
         case "2":
             start_port_scanner()
-        ## 3 runs the network scanner from Scanner.py
+        ## 3 runs the network scanner from tools/Scanner.py
         case "3":
             start_network_scanner()
         ## 0 quits the program

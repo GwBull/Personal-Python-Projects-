@@ -1,0 +1,16 @@
+# requirements.txt
+# Lists the Python libraries this project needs that don't come with Python.
+#
+# To install everything here, open a terminal in this folder and run:
+#     pip install -r requirements.txt
+#
+# -r tells pip to read the library names from this file instead of
+# typing each one out.
+
+# requests: sends web requests to the Alpha Vantage API to get stock prices
+# (and later to the News API to get headlines)
+requests
+
+# twilio: sends text messages with the news alerts
+# (uncomment the line below once you start TODO 9)
+# twilio

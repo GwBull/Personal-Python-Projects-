@@ -10,7 +10,7 @@ A beginner command-line network toolkit in Python. A menu lets you pick a tool, 
 |---|------|--------------|----------------------|
 | 1 | **Packet sniffer** | Captures live network traffic with scapy and prints a numbered one-line summary of each packet until you press Ctrl+C | Yes |
 | 2 | **Port scanner** | Checks a short list of well-known ports on a host and says which are open | No |
-| 3 | **Network scanner** 🚧 | Will find the devices on my local network (I'm writing this one myself) | – |
+| 3 | **Network scanner** 🚧 | Will find the devices on my local network  | – |
 
 ## Example
 

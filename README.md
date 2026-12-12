@@ -27,6 +27,6 @@ A command-line True/False quiz game in Python that uses classes to build a quest
 
 A Python program that uses the Alpha Vantage API to check Tesla's daily stock price
 
-[📡 Project 7 – Packet Sniffer](https://github.com/GwBull/Personal-Python-Projects-/tree/main/Project%237-Packet-Sniffer) 🚧 *(In progress)*
+[📡 Project 7 – Basic Network CLI Toolkit](https://github.com/GwBull/Personal-Python-Projects-/tree/main/Project%237-Basic-Network-CLI-Toolkit) 🚧 *(In progress)*
 
-A command-line packet sniffer in Python that uses scapy to capture network traffic and print a one-line summary of each packet until you press Ctrl+C.
+A command-line network toolkit in Python with a menu of tools: a packet sniffer (scapy) and a port scanner (sockets).

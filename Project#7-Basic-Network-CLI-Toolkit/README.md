@@ -1,0 +1,97 @@
+# Project #7 – Basic Network CLI Toolkit 🚧 *(In progress)*
+
+A beginner command-line network toolkit in Python. A menu lets you pick a tool, run it, and come back to the menu when it's done.
+
+> ⚠️ Only sniff or scan networks and computers you own or have permission to test.
+
+## Tools
+
+| # | Tool | What it does | Needs Administrator? |
+|---|------|--------------|----------------------|
+| 1 | **Packet sniffer** | Captures live network traffic with scapy and prints a numbered one-line summary of each packet until you press Ctrl+C | Yes |
+| 2 | **Port scanner** | Tries to connect to a range of ports on a host and lists the open ones | No |
+
+## Example
+
+```
+=== Network Toolkit ===
+1. Packet sniffer
+2. Port scanner
+0. Quit
+Choose an option: 2
+Host to scan (press Enter for this computer):
+Start port (e.g. 1): 130
+End port (e.g. 1024): 140
+
+Scanning 127.0.0.1 from port 130 to 140...
+Port 135 is OPEN
+Done. Found 1 open port(s).
+```
+
+Packet sniffer output (made-up addresses):
+
+```
+Sniffing packets... press Ctrl+C to stop.
+1: Ether / IP / TCP 192.168.1.10:51000 > 142.250.1.1:https S
+2: Ether / IP / UDP / DNS Qry "b'example.com.'"
+3: Ether / IP / TCP 142.250.1.1:https > 192.168.1.10:51000 SA
+Stopped. Captured 3 packets.
+```
+
+## Project structure
+
+```
+Project#7-Basic-Network-CLI-Toolkit/
+├── Main.py            # the menu – start here
+├── sniffer.py         # tool 1: packet sniffer
+├── port_scanner.py    # tool 2: port scanner
+├── requirements.txt   # libraries the project needs
+├── PLAN.md            # ideas for next steps
+├── TESTS/             # my practice scripts
+└── README.md          # this file
+```
+
+## Setup (Windows)
+
+1. **Install Python 3** from [python.org](https://www.python.org/downloads/).
+2. **Install [Npcap](https://npcap.com).** The packet sniffer needs it to capture packets on Windows.
+3. Open a terminal in this folder. Use **Run as administrator** if you want to use the packet sniffer.
+4. Create and activate a virtual environment, then install the libraries:
+
+   ```
+   py -m venv .venv
+   .venv\Scripts\activate
+   pip install -r requirements.txt
+   ```
+
+   If PowerShell says running scripts is disabled, run
+   `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, then try again.
+
+## How to run
+
+```
+py Main.py
+```
+
+Pick a tool by typing its number. Press **Ctrl+C** to stop the packet sniffer and go back to the menu. Type **0** to quit.
+
+Each tool also runs on its own:
+
+```
+py sniffer.py
+py port_scanner.py
+```
+
+## How it works
+
+- **The menu** is a `while True` loop with a `match`/`case` statement (Python's version of a switch). `case "0"` uses `break` to leave the loop.
+- **The packet sniffer** calls scapy's `sniff()` with `prn=handle_packet`, so scapy calls `handle_packet` once for every packet it captures.
+- **The port scanner** uses Python's built-in `socket` module. `connect_ex()` returns `0` when a connection works, which means the port is open.
+
+## What I'm learning
+
+- What a network packet is (IP addresses, ports, TCP vs UDP)
+- Using a library (scapy) and a callback function
+- Sockets and how a port scan works
+- Splitting a program into files and importing functions
+- Menus with `while True`, `match`/`case` and `break`

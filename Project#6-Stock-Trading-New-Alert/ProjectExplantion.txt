@@ -1,0 +1,200 @@
+LINE-BY-LINE EXPLANATION OF main.py
+Project #6 - Stock Trading News Alert
+=====================================================================
+
+This explains main.py after the fixes (dates and latest added,
+print(data_list[0]) removed).
+
+
+---------------------------------------------------------------------
+1. IMPORTING A LIBRARY
+---------------------------------------------------------------------
+
+import requests
+    Loads the "requests" library, which lets Python talk to websites
+    and APIs. It doesn't come with Python, so it has to be installed
+    first with: pip install -r requirements.txt
+
+
+---------------------------------------------------------------------
+2. SETTINGS (CONSTANTS)
+---------------------------------------------------------------------
+
+STOCK_NAME = "TSLA"
+    The ticker symbol of the stock to check. TSLA is Tesla.
+    The name is in ALL CAPS because, by Python convention, a constant
+    is a value that is set once and never changes.
+
+COMPANY_NAME = "Tesla Inc"
+    The full company name. It will be used later to search the
+    News API for articles about the company.
+
+STOCK_ENDPOINT = "https://www.alphavantage.co/query"
+    The web address (URL) of the Alpha Vantage API, which gives
+    stock prices.
+
+NEWS_ENDPOINT = "https://newsapi.org/v2/everything"
+    The web address of the News API, which gives news articles.
+    It isn't used yet. It's for TODO 6.
+
+STOCK_API_KEY = "..."
+    Your personal key for Alpha Vantage. The API uses it to know who
+    is asking and to limit how many requests you can make per day.
+    Keep this private and don't push it to GitHub.
+
+
+---------------------------------------------------------------------
+3. BUILDING THE REQUEST
+---------------------------------------------------------------------
+
+stock_params = {
+    "function": "TIME_SERIES_DAILY",
+    "symbol": STOCK_NAME,
+    "apikey": STOCK_API_KEY,
+}
+    A dictionary of options to send to Alpha Vantage:
+      "function": "TIME_SERIES_DAILY"  -> asks for one set of prices
+                                          per day
+      "symbol": STOCK_NAME             -> which stock (TSLA)
+      "apikey": STOCK_API_KEY          -> your key
+
+    requests turns this into the end of the URL for you, like:
+    ...query?function=TIME_SERIES_DAILY&symbol=TSLA&apikey=...
+
+
+---------------------------------------------------------------------
+4. SENDING THE REQUEST
+---------------------------------------------------------------------
+
+api_response = requests.get(STOCK_ENDPOINT, params=stock_params)
+    Sends a GET request (a request to "get" data) to Alpha Vantage
+    with the options above. The answer that comes back is stored
+    in api_response.
+
+
+---------------------------------------------------------------------
+5. READING THE DATA
+---------------------------------------------------------------------
+
+data = api_response.json()["Time Series (Daily)"]
+    .json() turns the API's answer (plain text in JSON format) into a
+    Python dictionary.
+    ["Time Series (Daily)"] grabs the part with the prices. It looks
+    like this:
+
+    {
+      "2026-12-11": {"1. open": "...", "2. high": "...", ...},
+      "2026-12-10": {"1. open": "...", "2. high": "...", ...},
+      ...
+    }
+
+    Each KEY is a date and each VALUE is that day's prices.
+
+dates = list(data.keys())
+    data.keys() gets every date (the keys).
+    list() puts them in a list, so dates[0] is the newest date.
+
+data_list = [value for (key, value) in data.items()]
+    A list comprehension: a short way to build a list.
+      data.items()   -> gives each (date, prices) pair
+      (key, value)   -> key = the date, value = that day's prices
+      value          -> keep only the prices and drop the date
+      [ ]            -> collect them into a new list
+    Now you can get days by POSITION: data_list[0] is the newest day
+    and data_list[1] is the day before.
+    Weekends and holidays are already left out because the market
+    was closed.
+
+latest = data_list[0]
+    Saves the newest day's prices in a variable with a short name,
+    so the print lines below are easier to read.
+
+
+---------------------------------------------------------------------
+6. PRINTING THE SUMMARY
+---------------------------------------------------------------------
+
+print(f"{STOCK_NAME} — {dates[0]}")
+    An f-string (the f before the quotes) lets you put variables
+    inside { }. This prints something like: TSLA — 2026-12-11
+
+print(f"Open:   ${float(latest['1. open']):.2f}")
+    latest['1. open']  -> gets the opening price (sent as a string)
+    float(...)         -> turns the string into a number
+    :.2f               -> shows exactly 2 decimal places
+    $                  -> just a dollar sign in the text (the { } is
+                          what holds the value)
+    Prints something like: Open:   $412.50
+
+print(f"High:   ${float(latest['2. high']):.2f}")
+    The same thing for the highest price of the day.
+
+print(f"Low:    ${float(latest['3. low']):.2f}")
+    The same thing for the lowest price of the day.
+
+print(f"Close:  ${float(latest['4. close']):.2f}")
+    The same thing for the closing price (the price when the market
+    closed).
+
+print(f"Volume: {int(latest['5. volume']):,}")
+    latest['5. volume'] -> how many shares were traded that day
+    int(...)            -> a whole number (shares have no decimals)
+    :,                  -> adds commas, e.g. 84213000 -> 84,213,000
+
+
+---------------------------------------------------------------------
+7. COMPARING THE LAST TWO DAYS
+---------------------------------------------------------------------
+
+yesterday_closing_price = float(data_list[0]["4. close"])
+    The closing price of the newest trading day, as a number.
+
+day_before_yesterday_closing_price = float(data_list[1]["4. close"])
+    The closing price of the trading day before that.
+
+difference = yesterday_closing_price - day_before_yesterday_closing_price
+    How much the price changed.
+    Positive = the stock went up. Negative = the stock went down.
+
+percentage_difference = round((difference / day_before_yesterday_closing_price) * 100, 2)
+    difference / older price -> how big the change is compared to
+                                where it started
+    * 100                    -> turns it into a percent
+    round(..., 2)            -> keeps 2 decimal places,
+                                e.g. 3.14159 -> 3.14
+
+if difference > 0:
+    print(f"TSLA: 🔺{percentage_difference}%")
+    If the price went UP, print an up arrow and the percent.
+
+else:
+    print(f"TSLA: 🔻{abs(percentage_difference)}%")
+    Otherwise (the price went DOWN or stayed the same), print a down
+    arrow.
+    abs() removes the minus sign, since the 🔻 already shows it
+    went down. For example, -2.5 becomes 2.5.
+
+
+---------------------------------------------------------------------
+8. THE TEXT AT THE BOTTOM
+---------------------------------------------------------------------
+
+#Optional TODO: ...
+    Lines that start with # are comments. Python skips them.
+
+""" ... """
+    Text in triple quotes that isn't assigned to anything is also
+    skipped. It's being used here as a note showing what the final
+    text message should look like.
+
+
+---------------------------------------------------------------------
+WHAT'S NEXT (from the TODOs)
+---------------------------------------------------------------------
+
+TODO 5 - If the percent change is more than 5, get news.
+TODO 6 - Use requests.get() with NEWS_ENDPOINT to get articles about
+         COMPANY_NAME (you will need a News API key).
+TODO 7 - Use a slice like articles[:3] to keep the first 3 articles.
+TODO 8 - Use a list comprehension to build a message for each article.
+TODO 9 - Send each message as a text with Twilio.

@@ -34,6 +34,7 @@ for questions in question_data:
     ## it knows the naser becasue in the question_model.py file we created a class called question that takes in the question text and correct answer as parameters
     ## for example "What is the capital of France?" and "Paris" are the question text and correct answer respectively
     ## they are divided by a semicolon and the question object is created using the question class in the question_model.py file
+    ## it knows the difference between the question text and correct answer because in the question_model.py file we created a class called question that takes in the question text and correct answer as parameters
     new_question = question(question_text, question_answer)
     ## this creats a new question by saying this question is eqault to a question data tytpe with the question text and correct answer as parameters
     question_bank.append(new_question)

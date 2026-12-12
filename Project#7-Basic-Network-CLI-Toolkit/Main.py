@@ -2,6 +2,8 @@
 ## run it in an administrator terminal because the packet sniffer needs admin rights
 
 ## this gets the start function for each tool from its own file
+## from port_scanner means the port_scanner.py file and import start_port_scanner is the function inside it
+## this keeps Main.py short because each tool lives in its own file
 from port_scanner import start_port_scanner
 from sniffer import start_sniffer
 from Scanner import start_network_scanner
@@ -22,11 +24,13 @@ logo = r"""
   ║      [o]---[o]---[o]   cli edition   •     ║
   ╚═══════════════════════════════════════════╝
 """
+## print the logo once at the start, its outside the loop so it doesnt print every time the menu shows
 print(logo)
 
 ## while True keeps showing the menu over and over until the user quits
 while True:
     ## print the menu options
+    ## the \n at the start adds an empty line so the menu doesnt get squashed under the last tool
     print("\n=== Network Toolkit ===")
     print("1. Packet sniffer")
     print("2. Port scanner")
@@ -40,16 +44,22 @@ while True:
     ## match is like a switch, it checks the choice against each case
     match choice:
         ## each case runs the start function for that tool
+        ## when the tool finishes it comes back here and the loop shows the menu again
+        ## 1 runs the packet sniffer from sniffer.py
         case "1":
             start_sniffer()
+        ## 2 runs the port scanner from port_scanner.py
         case "2":
             start_port_scanner()
+        ## 3 runs the network scanner from Scanner.py
         case "3":
             start_network_scanner()
+        ## 0 quits the program
         case "0":
             print("Goodbye!")
             ## break leaves the while loop which ends the program
             break
         ## case _ catches anything that didnt match the cases above
+        ## e.g. if the user types 5 or a letter it tells them to try again instead of crashing
         case _:
             print("Not an option, try again.")

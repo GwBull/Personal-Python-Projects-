@@ -1,9 +1,13 @@
-# Simple port scanner: checks a few well-known ports to see which are open.
-# Only scan computers you own or have permission to scan.
+## simple port scanner that checks a few well known ports to see which ones are open
+## only scan computers you own or have permission to scan
 
+## socket is built into python and lets us make network connections
+## we dont need to pip install it like scapy
 import socket
 
-# Port number: what it's usually used for
+## this creates a dictionary of port numbers and what they are usually used for
+## the port number is the key and the name is the value so we can print both
+## a port is like a door on a computer, each program listens on its own door number
 common_ports = {
     21: "FTP",
     22: "SSH",
@@ -18,22 +22,41 @@ common_ports = {
 }
 
 
+## this is the function that runs when you pick option 2 in the menu in Main.py
 def start_port_scanner():
+    ## prompt user for the host they want to scan
+    ## a host can be an ip address like 192.168.1.1 or a name like example.com
     host = input("Host to scan (press Enter for this computer): ")
+    ## if the user just presses enter, input gives back an empty string ""
+    ## so we scan this computer instead
+    ## 127.0.0.1 always means this computer
     if host == "":
-        host = "127.0.0.1"  # 127.0.0.1 always means "this computer"
+        host = "127.0.0.1"
 
     print(f"\nScanning {host}...")
 
+    ## loop through each port in the common_ports dictionary
+    ## looping over a dictionary gives us the keys which are the port numbers
     for port in common_ports:
-        sock = socket.socket()  # make a new connection
-        sock.settimeout(0.5)  # give up after half a second
-        result = sock.connect_ex((host, port))  # try to connect, 0 = it worked
+        ## this creates a new socket which is like one end of a network connection
+        sock = socket.socket()
+        ## give up on the port after half a second so the scan doesnt get stuck
+        ## waiting on a port that never answers
+        sock.settimeout(0.5)
+        ## try to connect to the host on this port
+        ## the host and port go in brackets together because connect_ex needs them as one thing (a tuple)
+        ## connect_ex gives back 0 if the connection worked and a different number if it didnt
+        result = sock.connect_ex((host, port))
+        ## close the connection now that we know the answer
+        ## so we dont leave lots of connections open
         sock.close()
 
+        ## if the result is 0 the port is open, if not its closed
+        ## common_ports[port] gets the name of the port from the dictionary e.g. 80 = HTTP
         if result == 0:
             print(f"Port {port} ({common_ports[port]}) is OPEN")
         else:
             print(f"Port {port} ({common_ports[port]}) is closed")
 
+    ## once the loop has checked every port we print done
     print("Done!")

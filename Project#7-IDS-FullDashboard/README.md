@@ -44,19 +44,35 @@ The full plan is in [PLAN.md](PLAN.md).
 3. Create and activate a virtual environment:
 
    ```
-   python -m venv .venv
+   py -m venv .venv
    .venv\Scripts\activate
    ```
 
 4. Install the libraries:
 
    ```
-   pip install scapy
+   pip install -r requirements.txt
    ```
 
 ## How to run
 
-*Coming soon, once Slice 1 is built.*
+In an **Administrator** terminal, in this folder, with the virtual environment active:
+
+```
+py sniffer.py
+```
+
+Example output (made-up addresses):
+
+```
+Sniffing packets... press Ctrl+C to stop.
+
+00:11:34  TCP    192.168.1.10:51000     -> 142.250.1.1:443
+00:11:34  UDP    192.168.1.10:53000     -> 8.8.8.8:53
+00:11:35  ICMP   192.168.1.10           -> 192.168.1.1
+```
+
+Press **Ctrl+C** to stop.
 
 ## What I'm learning
 

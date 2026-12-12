@@ -48,7 +48,7 @@ Files only get created once their slice starts. Don't make empty files ahead of 
 
 - [ ] Install **Npcap** (https://npcap.com). Windows needs it before Python can capture packets.
       During install, tick *"Support loopback traffic"* so traffic to `127.0.0.1` can be seen too.
-- [ ] Create a virtual environment: `python -m venv .venv`, then activate it.
+- [ ] Create a virtual environment: `py -m venv .venv`, then activate it.
 - [ ] `pip install scapy` (the others come later).
 - [ ] Capturing packets needs admin rights, so run the terminal **as Administrator**.
 - [ ] Add `.venv/` and `*.db` to `.gitignore`.

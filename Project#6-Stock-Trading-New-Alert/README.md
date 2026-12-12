@@ -71,12 +71,7 @@ For example, use `"AAPL"` and `"Apple Inc"` for Apple.
 - [News API](https://newsapi.org/) – news articles (coming next)
 - [Twilio](https://www.twilio.com/) – text messages (coming next)
 
-## Next steps
 
-- [ ] If the price changes by more than 5%, get news about the company
-- [ ] Use the News API to get the first 3 articles
-- [ ] Format each article as a headline and short summary
-- [ ] Send each article as a text message with Twilio
 
 ## Notes
 

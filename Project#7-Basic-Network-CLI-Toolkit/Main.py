@@ -7,8 +7,12 @@
 ## and import start_port_scanner is the function inside it
 ## this keeps Main.py short because each tool lives in its own file
 from tools.port_scanner import start_port_scanner
-from tools.sniffer import start_sniffer
-from tools.Scanner import start_network_scanner
+from tools.NetworkSniffer import start_sniffer
+from tools.NetworkScanner import start_network_scanner
+## the menu is a while loop that keeps showing until the user quits
+##.tools means the tools folder, and the file name is the name of the file without .py
+## and then start sniffer is defined in that file, so we can call it here to run the sniffer
+## its passed through to this main soi we can sue the tools funciton 
 
 ## the logo that prints when the program starts
 ## the r before the quotes stops python reading the backslashes as special characters

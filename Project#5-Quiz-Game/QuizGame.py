@@ -3,6 +3,8 @@ from question_model  import question
 
 from data import question_data
 
+from quiz_brain import QuizBrain
+
 ## this gets the question data from the question_model file and creates a list of question objects
 
 logo = r"""
@@ -37,11 +39,21 @@ for questions in question_data:
     question_bank.append(new_question)
     ## this adds the new question object to the question_bank list so that we can use it in the quiz game
 
+quiz = QuizBrain(question_bank)
+## this creates a new quiz object using the QuizBrain class in the quiz_brain.py file and passes in the question_bank list as a parameter so that we can use it in the quiz game
+## creattes quiz brain object which uses a question bank list as a parameter so that we can use it in the quiz game
+
+while quiz.still_has_questions():
+    quiz.next_question()
+## simple while loop that checks if there are still questions left to ask and if so, it calls the next_question method in the QuizBrain class to ask the next question
+
+print(f"Quiz over! Final score: {quiz.score}/{quiz.question_number}")
+
   
 def print_question_bank():
     for question in question_bank:
+
         print(question.text)
-        print(question.answer)
     ## this prints the question text and correct answer for each question object in the question_bank list so that we can see what questions we have created
 
 print_question_bank()

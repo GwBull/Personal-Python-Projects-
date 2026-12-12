@@ -3,6 +3,7 @@
 
 from port_scanner import start_port_scanner
 from sniffer import start_sniffer
+import network_scanner
 
 logo = r"""
    ____            _        _   
@@ -25,6 +26,7 @@ while True:
     print("\n=== Network Toolkit ===")
     print("1. Packet sniffer")
     print("2. Port scanner")
+    print("3. NetworkScanner")
     print("0. Quit")
 
     choice = input("Choose an option: ")
@@ -34,6 +36,8 @@ while True:
             start_sniffer()
         case "2":
             start_port_scanner()
+        case "3":
+             network_scanner()
         case "0":
             print("Goodbye!")
             break  # leave the while loop, which ends the program

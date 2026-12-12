@@ -22,8 +22,9 @@ print(logo)
 
 while True:
     print("\n=== Network Toolkit ===")
-    print("1. Packet sniffer")s
+    print("1. Packet sniffer")
     print("2. Port scanner")
+    print("3. Network scanner ")
     print("0. Quit")
 
     choice = input("Choose an option: ")
@@ -33,6 +34,8 @@ while True:
             start_sniffer()
         case "2":
             start_port_scanner()
+        case "3":
+            start_network_scanner()
         case "0":
             print("Goodbye!")
             break  # leave the while loop, which ends the program

@@ -32,6 +32,11 @@ def start_port_scanner():
     ## 127.0.0.1 always means this computer
     if host == "":
         host = "127.0.0.1"
+        ### print the host we are scanning so the user knows what is happening
+        print("Scanning this computer...")
+        ## all computers have a name too, we can get it with gethostname
+        print(f"Computer name: {socket.gethostname()}")
+        ## every computer loops back to itself on 127.0..0.1 so we can check that too
 
     print(f"\nScanning {host}...")
 

@@ -23,10 +23,10 @@ A command-line coffee machine in Python that takes orders, checks ingredients, h
 
 A command-line True/False quiz game in Python that uses classes to build a question bank, track your score and move through the questions.
 
-[📈 Project 6 – Stock Trading News Alert](https://github.com/GwBull/Personal-Python-Projects-/tree/main/Project%236-Stock-Trading-New-Alert)
+[📈 Project 6 – Stock Trading News Alert](https://github.com/GwBull/Personal-Python-Projects-/tree/main/Project%236-Stock-Trading-Ticker-Checker)
 
 A Python program that uses the Alpha Vantage API to check Tesla's daily stock price
 
-[🛡️ Project 7 – Mini IDS with Live Dashboard](https://github.com/GwBull/Personal-Python-Projects-/tree/main/Project%237-IDS-FullDashboard) 🚧 *(In progress)*
+[📡 Project 7 – Packet Sniffer](https://github.com/GwBull/Personal-Python-Projects-/tree/main/Project%237-Packet-Sniffer) 🚧 *(In progress)*
 
-A Python intrusion detection system that captures network packets, detects port scans, saves alerts to SQLite and shows them on a live FastAPI web dashboard.
+A command-line packet sniffer in Python that uses scapy to capture network traffic and print a one-line summary of each packet until you press Ctrl+C.

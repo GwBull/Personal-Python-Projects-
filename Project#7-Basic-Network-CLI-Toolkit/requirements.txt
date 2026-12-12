@@ -1,1 +1,6 @@
+## the libraries this project needs that dont come with python
+## install them all at once with: pip install -r requirements.txt
+
+## scapy captures the packets for the packet sniffer in tools/NetworkSniffer.py
+## socket for the port scanner is built into python so it doesnt need to be here
 scapy

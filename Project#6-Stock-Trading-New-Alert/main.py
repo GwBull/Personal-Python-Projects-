@@ -29,6 +29,9 @@ data = api_response.json()["Time Series (Daily)"]
 
 data_list = [value for (key, value) in data.items()]
 
+dates = list(data.keys())
+latest = data_list[0]
+
 # turns the dictionary into a list so we can get days by POSITION instead of by date
 #   data.items()   gives each (date, prices) pair
 # the dictionary is built when we say api.response.json()["Time Series (Daily)"], which returns a dictionary where each key is a date and each value is another dictionary containing the stock prices for that date.
@@ -42,7 +45,6 @@ data_list = [value for (key, value) in data.items()]
 # so data_list[0] is always the newest trading day and data_list[1] is the one before
 # (weekends and holidays are skipped automatically)
 
-print(data_list[0])
 
 yesterday_closing_price = float(data_list[0]["4. close"])
 day_before_yesterday_closing_price = float(data_list[1]["4. close"])
@@ -61,6 +63,16 @@ if difference > 0:
 else:
     print (f"TSLA: 🔻{abs(percentage_difference)}%")
 # abs() drops the minus sign since the 🔻 already shows it went down
+
+
+print(f"{STOCK_NAME} — {dates[0]}")
+print(f"Open:   ${float(latest['1. open']):.2f}")
+print(f"High:   ${float(latest['2. high']):.2f}")
+print(f"Low:    ${float(latest['3. low']):.2f}")
+print(f"Close:  ${float(latest['4. close']):.2f}")
+print(f"Volume: {int(latest['5. volume']):,}")
+# :.2f  = show 2 decimal places, e.g. 412.5 -> 412.50
+# :,    = add commas to big numbers, e.g. 84213000 -> 84,213,000
 
 #Optional TODO: Format the message like this: 
 """

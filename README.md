@@ -25,4 +25,4 @@ A command-line True/False quiz game in Python that uses classes to build a quest
 
 [📈 Project 6 – Stock Trading News Alert](https://github.com/GwBull/Personal-Python-Projects-/tree/main/Project%236-Stock-Trading-New-Alert)
 
-A Python program that uses the Alpha Vantage API to check Tesla's daily stock price, and if it moves more than 5%, gets the latest news with NewsAPI and texts it to my phone with Twilio.
+A Python program that uses the Alpha Vantage API to check Tesla's daily stock price

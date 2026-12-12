@@ -1,10 +1,13 @@
-# Network Toolkit – main menu
-# Run in an Administrator terminal (the packet sniffer needs admin rights).
+## network toolkit main menu, this is the file you run to start the program
+## run it in an administrator terminal because the packet sniffer needs admin rights
 
+## this gets the start function for each tool from its own file
 from port_scanner import start_port_scanner
 from sniffer import start_sniffer
 from Scanner import start_network_scanner
 
+## the logo that prints when the program starts
+## the r before the quotes stops python reading the backslashes as special characters
 logo = r"""
   ╔═══════════════════════════════════════════╗
   ║                                           ║
@@ -21,16 +24,22 @@ logo = r"""
 """
 print(logo)
 
+## while True keeps showing the menu over and over until the user quits
 while True:
+    ## print the menu options
     print("\n=== Network Toolkit ===")
     print("1. Packet sniffer")
     print("2. Port scanner")
     print("3. Network scanner")
     print("0. Quit")
 
+    ## prompt user to pick a tool
+    ## input always gives back text so the cases below use "1" not 1
     choice = input("Choose an option: ")
 
+    ## match is like a switch, it checks the choice against each case
     match choice:
+        ## each case runs the start function for that tool
         case "1":
             start_sniffer()
         case "2":
@@ -39,6 +48,8 @@ while True:
             start_network_scanner()
         case "0":
             print("Goodbye!")
-            break  # leave the while loop, which ends the program
+            ## break leaves the while loop which ends the program
+            break
+        ## case _ catches anything that didnt match the cases above
         case _:
             print("Not an option, try again.")

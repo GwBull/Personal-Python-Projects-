@@ -5,7 +5,7 @@ Small steps. Finish one and check it works before starting the next.
 ## Done
 - ✅ **Menu** – `while True` + `match`/`case`, `0` quits with `break`
 - ✅ **Tool 1: Packet sniffer** – prints every packet until Ctrl+C, then the total
-- ✅ **Tool 2: Port scanner** – scans a range of ports on a host and lists the open ones
+- ✅ **Tool 2: Port scanner** – checks a short list of well-known ports and says which are open
 
 ## Ideas for next tools (pick any)
 - **Ping a host** – check whether a computer is online

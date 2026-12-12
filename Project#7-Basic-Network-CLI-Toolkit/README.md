@@ -9,7 +9,7 @@ A beginner command-line network toolkit in Python. A menu lets you pick a tool, 
 | # | Tool | What it does | Needs Administrator? |
 |---|------|--------------|----------------------|
 | 1 | **Packet sniffer** | Captures live network traffic with scapy and prints a numbered one-line summary of each packet until you press Ctrl+C | Yes |
-| 2 | **Port scanner** | Tries to connect to a range of ports on a host and lists the open ones | No |
+| 2 | **Port scanner** | Checks a short list of well-known ports on a host and says which are open | No |
 
 ## Example
 
@@ -20,12 +20,15 @@ A beginner command-line network toolkit in Python. A menu lets you pick a tool, 
 0. Quit
 Choose an option: 2
 Host to scan (press Enter for this computer):
-Start port (e.g. 1): 130
-End port (e.g. 1024): 140
 
-Scanning 127.0.0.1 from port 130 to 140...
-Port 135 is OPEN
-Done. Found 1 open port(s).
+Scanning 127.0.0.1...
+Port 21 (FTP) is closed
+Port 22 (SSH) is closed
+Port 80 (HTTP) is closed
+Port 135 (Windows) is OPEN
+Port 443 (HTTPS) is closed
+Port 3389 (Remote Desktop) is closed
+Done!
 ```
 
 Packet sniffer output (made-up addresses):
@@ -75,18 +78,17 @@ py Main.py
 
 Pick a tool by typing its number. Press **Ctrl+C** to stop the packet sniffer and go back to the menu. Type **0** to quit.
 
-Each tool also runs on its own:
+The packet sniffer also runs on its own:
 
 ```
 py sniffer.py
-py port_scanner.py
 ```
 
 ## How it works
 
 - **The menu** is a `while True` loop with a `match`/`case` statement (Python's version of a switch). `case "0"` uses `break` to leave the loop.
 - **The packet sniffer** calls scapy's `sniff()` with `prn=handle_packet`, so scapy calls `handle_packet` once for every packet it captures.
-- **The port scanner** uses Python's built-in `socket` module. `connect_ex()` returns `0` when a connection works, which means the port is open.
+- **The port scanner** keeps the ports in a dictionary (`port: name`) and loops over it. For each port it uses Python's built-in `socket` module to try to connect. `connect_ex()` returns `0` when the connection works, which means the port is open.
 
 ## What I'm learning
 

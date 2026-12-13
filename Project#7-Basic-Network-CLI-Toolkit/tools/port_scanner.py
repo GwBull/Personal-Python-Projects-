@@ -24,6 +24,7 @@ common_ports = {
 
 ## this is the function that runs when you pick option 2 in the menu in Main.py
 def start_port_scanner():
+
     ## prompt user for the host they want to scan
     ## a host can be an ip address like 192.168.1.1 or a name like example.com
     host = input("Host to scan (press Enter for this computer): ")
@@ -70,12 +71,20 @@ def start_port_scanner():
     ## once the loop has checked every port we print done
     print("Done!")
 
-    print("\n=== Network Toolkit ===")
+    ## ask the user if they want to scan another host or go back to the main menu
+    print("\n=== Port Scanner ===")
     print("1. Enter a new host to scan")
-    print("0. Quit")
+    print("0. Back to main menu")
 
     match input("Choose an option: "):
+        ## 1 calls this same function again so it starts a new scan
         case "1":
             start_port_scanner()
+        ## return leaves this function and goes back to the menu in Main.py
+        ## we cant use break here because break only works inside a loop
         case "0":
-            print("Goodbye!")
+            print("Back to the main menu...")
+            return
+        ## anything else also goes back to the main menu
+        case _:
+            print("Not an option, going back to the main menu.")

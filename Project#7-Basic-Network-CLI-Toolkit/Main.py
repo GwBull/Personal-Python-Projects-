@@ -27,7 +27,7 @@ logo = r"""
   ║  |_| \_|______|  |_|\___/ \___/ \_____|   ║
   ║                                           ║
   ║        N E T W O R K   T O O L K I T      ║
-  ║      [o]---[o]---[o]   cli edition   •     ║
+  ║      [o]---[o]---[o]   cli edition   •    ║
   ╚═══════════════════════════════════════════╝
 """
 ## print the logo once at the start, its outside the loop so it doesnt print every time the menu shows

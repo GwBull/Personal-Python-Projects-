@@ -41,6 +41,7 @@ def start_port_scanner():
     else:
         ## if the user typed a host name we can get the ip address with gethostbyname
         print(f"IP address: {socket.gethostbyname(host)}")
+        print("press enterto scan")
         ## we can also get the host name from the ip address with gethostbyaddr
         print(f"Host name: {socket.gethostbyaddr(host)[0]}")
         print("Scanning Host...")

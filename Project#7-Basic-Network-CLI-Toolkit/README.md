@@ -55,16 +55,16 @@ Project#7-Basic-Network-CLI-Toolkit/
 ├── README.md              # this file
 ├── requirements.txt       # libraries the project needs
 ├── tools/                 # one file for each tool
-│   ├── sniffer.py         # tool 1: packet sniffer
+│   ├── NetworkSniffer.py  # tool 1: packet sniffer
 │   ├── port_scanner.py    # tool 2: port scanner
-│   └── Scanner.py         # tool 3: network scanner (in progress)
+│   └── NetworkScanner.py  # tool 3: network scanner
 ├── docs/
 │   └── PLAN.md            # ideas for next steps
 └── TESTS/
     └── TESTSCAPY.py       # my practice scripts
 ```
 
-`Main.py`, `README.md` and `requirements.txt` stay in the main folder. `Main.py` is the file you run, GitHub shows the README on the folder's page, and `pip` looks for `requirements.txt` there. Everything else lives in its own folder. `Main.py` imports each tool from the `tools` folder, for example `from tools.sniffer import start_sniffer`.
+`Main.py`, `README.md` and `requirements.txt` stay in the main folder. `Main.py` is the file you run, GitHub shows the README on the folder's page, and `pip` looks for `requirements.txt` there. Everything else lives in its own folder. `Main.py` imports each tool from the `tools` folder, for example `from tools.NetworkSniffer import start_sniffer`.
 
 ## Setup (Windows)
 
@@ -90,11 +90,7 @@ py Main.py
 
 Pick a tool by typing its number. Press **Ctrl+C** to stop the packet sniffer and go back to the menu. Type **0** to quit.
 
-The packet sniffer also runs on its own:
-
-```
-py tools/sniffer.py
-```
+The tools only run from the menu in `Main.py`, not on their own.
 
 ## How it works
 

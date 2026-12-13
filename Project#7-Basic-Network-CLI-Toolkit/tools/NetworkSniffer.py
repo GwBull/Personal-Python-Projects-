@@ -42,9 +42,3 @@ def start_sniffer():
     ## scapy catches the Ctrl+C itself so the program doesnt crash, it just moves on to the next line
     ## then it prints how many packets it captured and goes back to the menu
     print(f"Stopped. Captured {packet_count} packets.")
-
-
-## this only runs if you start this file on its own with py tools/sniffer.py
-## it doesnt run when Main.py imports it
-if __name__ == "__main__":
-    start_sniffer()

@@ -37,8 +37,12 @@ def start_port_scanner():
         ## all computers have a name too, we can get it with gethostname
         print(f"Computer name: {socket.gethostname()}")
         ## every computer loops back to itself on 127.0..0.1 so we can check that too
-
-    print(f"\nScanning {host}...")
+    else:
+        ## if the user typed a host name we can get the ip address with gethostbyname
+        print(f"IP address: {socket.gethostbyname(host)}")
+        ## we can also get the host name from the ip address with gethostbyaddr
+        print(f"Host name: {socket.gethostbyaddr(host)[0]}")
+        print("Scanning Host...")
 
     ## loop through each port in the common_ports dictionary
     ## looping over a dictionary gives us the keys which are the port numbers
@@ -65,3 +69,13 @@ def start_port_scanner():
 
     ## once the loop has checked every port we print done
     print("Done!")
+
+    print("\n=== Network Toolkit ===")
+    print("1. Enter a new host to scan")
+    print("0. Quit")
+
+    match input("Choose an option: "):
+        case "1":
+            start_port_scanner()
+        case "0":
+            print("Goodbye!")

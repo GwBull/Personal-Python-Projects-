@@ -1,30 +1,38 @@
+## network scanner that lists the ip address of every device on my home network
+## only scan your own network
 
-import socket
+## arping does the scan for us
+from scapy.all import arping
 
-from scapy.all import get_if_addr, conf
 
+## this does the scan
+def scan_network():
+    print("Scanning... (takes a few seconds)\n")
+
+    ## ask every address from 10.0.0.0 to 10.0.0.255 "who are you?"
+    ## answered is the list of devices that replied
+    answered, unanswered = arping("10.0.0.0/24", verbose=False)
+
+    ## go through each device that replied and print its ip address
+    for sent, received in answered:
+        print(received.psrc)
+
+
+## this is the function that runs when you pick option 3 in the menu in Main.py
 def start_network_scanner():
-    # Write your network scanner here
-    print("---WELCOME TO NETWORK SCANNER---")
-    print("1. Scan TO SEE CONNECTED DEVICES")
+    print("\n---WELCOME TO NETWORK SCANNER---")
+    print("1. Scan to see connected devices")
     print("0. Back to main menu")
 
     match input("Choose an option: "):
-            ## 1 calls this same function again so it starts a new scan
-            case "1":
-                start_network_scanner()
-            ## return leaves this function and goes back to the menu in Main.py
-            ## we cant use break here because break only works inside a loop
-            case "0":
-                print("Back to the main menu...")
-                return
-            ## anything else also goes back to the main menu
-            case _:
-                print("Not an option, going back to the main menu.")
-
-def start_network_scanner():
-
-     print(f"Your IP address: {get_if_addr(conf.iface)}")
-     ## get the local network address 
-     ## get_if_addr(conf.iface) gets the ip address of the interface we are using
-    
+        ## 1 runs the scan, then shows this menu again
+        case "1":
+            scan_network()
+            start_network_scanner()
+        ## 0 goes back to the menu in Main.py
+        case "0":
+            print("Back to the main menu...")
+            return
+        ## anything else also goes back to the main menu
+        case _:
+            print("Not an option, going back to the main menu.")

@@ -1,4 +1,4 @@
-# Project #7 – Basic Network CLI Toolkit 🚧 *(In progress)*
+# Project #8 – Basic Network CLI Toolkit 🚧 *(In progress)*
 
 A beginner command-line network toolkit in Python. A menu lets you pick a tool, run it, and come back to the menu when it's done.
 

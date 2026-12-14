@@ -27,6 +27,10 @@ A command-line True/False quiz game in Python that uses classes to build a quest
 
 A Python program that uses the Alpha Vantage API to check Tesla's daily stock price
 
-[📡 Project 7 – Basic Network CLI Toolkit](https://github.com/GwBull/Personal-Python-Projects-/tree/main/Project%237-Basic-Network-CLI-Toolkit) 🚧 *(In progress)*
+[⚔️ Project 7 – RPG Game](https://github.com/GwBull/Personal-Python-Projects-/tree/main/Project%237-RPG-Game) 🚧 *(Just started)*
+
+A text-based RPG in Python where you play a character, fight enemies and collect items.
+
+[📡 Project 8 – Basic Network CLI Toolkit](https://github.com/GwBull/Personal-Python-Projects-/tree/main/Project%238-Basic-Network-CLI-Toolkit) 🚧 *(In progress)*
 
 A command-line network toolkit in Python with a menu of tools: a packet sniffer (scapy) and a port scanner (sockets).

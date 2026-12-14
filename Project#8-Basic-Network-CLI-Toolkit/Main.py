@@ -8,7 +8,6 @@
 ## this keeps Main.py short because each tool lives in its own file
 from tools.port_scanner import start_port_scanner
 from tools.NetworkSniffer import start_sniffer
-from tools.NetworkScanner import start_network_scanner
 ## the menu is a while loop that keeps showing until the user quits
 ##.tools means the tools folder, and the file name is the name of the file without .py
 ## and then start sniffer is defined in that file, so we can call it here to run the sniffer
@@ -40,7 +39,6 @@ while True:
     print("\n=== Network Toolkit ===")
     print("1. Packet sniffer")
     print("2. Port scanner")
-    print("3. Network scanner")
     print("0. Quit")
 
     ## prompt user to pick a tool
@@ -58,9 +56,6 @@ while True:
         case "2":
             start_port_scanner()
         ## 3 runs the network scanner from tools/Scanner.py
-        case "3":
-            start_network_scanner()
-        ## 0 quits the program
         case "0":
             print("Goodbye!")
             ## break leaves the while loop which ends the program

@@ -27,7 +27,7 @@ def start_port_scanner():
 
     ## prompt user for the host they want to scan
     ## a host can be an ip address like 192.168.1.1 or a name like example.com
-    host = input("Host to scan (press Enter for this computer): ")
+    host = input("Host to scan IPV4 (press Enter for this computer): ")
     ## if the user just presses enter, input gives back an empty string ""
     ## so we scan this computer instead
     ## 127.0.0.1 always means this computer
@@ -41,9 +41,10 @@ def start_port_scanner():
     else:
         ## if the user typed a host name we can get the ip address with gethostbyname
         print(f"IP address: {socket.gethostbyname(host)}")
-        print("press enterto scan")
         ## we can also get the host name from the ip address with gethostbyaddr
         print(f"Host name: {socket.gethostbyaddr(host)[0]}")
+        ## this line prints the host we are scanning so the user knows what is happening
+        ## it prints out the host name and the ip address in brackets
         print("Scanning Host...")
 
     ## loop through each port in the common_ports dictionary

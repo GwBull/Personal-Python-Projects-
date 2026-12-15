@@ -30,9 +30,9 @@ A command-line True/False quiz game that uses classes to build a question bank, 
 
 A program that uses the Alpha Vantage API to check a stock's daily prices (Tesla by default) and shows how much the price moved between the last two trading days.
 
-[⚔️ Project #7 – RPG Game](https://github.com/GwBull/Personal-Python-Projects-/tree/main/Project%237-RPG-Game) 🚧 *(Just started)*
+[⚔️ Project #7 – RPG Game](https://github.com/GwBull/Personal-Python-Projects-/tree/main/Project%237-RPG-Game) 🚧 *(In progress)*
 
-A text-based RPG where you play a character, fight enemies and collect items.
+A text-based RPG where you play a character, fight enemies, rest at a home base and buy items in a shop with gold.
 
 [📡 Project #8 – Basic Network CLI Toolkit](https://github.com/GwBull/Personal-Python-Projects-/tree/main/Project%238-Basic-Network-CLI-Toolkit) 🚧 *(In progress)*
 

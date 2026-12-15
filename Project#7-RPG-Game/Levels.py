@@ -14,6 +14,26 @@ import Items
 ## Misc.py has the shop, so we can call Misc.entershop(player)
 import Misc
 
+## the home base logo, shown when the player arrives at the home base
+## the r before the quotes makes it a raw string so the backslashes \ in the art print properly
+## the three quotes let the text go over lots of lines
+HOME_BASE = r"""
+            ~~~  H O M E   B A S E  ~~~
+  +-------------------------------------------+
+  |        /\                     ^   ^       |
+  |       /  \                   ^^^ ^^^      |
+  |      /____\                 ^^^^^^^^^     |
+  |      | $$ |                   |   |       |
+  |      |_||_|                               |
+  |       SHOP                                |
+  |         |                                 |
+  |         |_________ (  YOU  )              |
+  |                        |                  |
+  |                        |                  |
+  |                    [  EXIT  ]             |
+  +-------------------------------------------+
+"""
+
 ## this is the first fight
 ## player is the players character and Enemy is the type of enemy to fight e.g. Enemies.goblin
 ## def makes a function, the code inside only runs when firstFight(...) is called
@@ -122,7 +142,12 @@ def SecondFight(player, Enemy,potion):
 
 ## start the game at the home base, where the player can rest or go to the next fight
 ## this will happen after every fight if the player chooses to go back to the home base, so it is a function that can be called from anywhere
+## HOME_BASE doesnt need to go in the brackets, it is made at the top of this file so homebase can already see it
 def homebase(player):
+    ## show the home base logo once when the player arrives
+    ## it is indented so it is inside homebase, and it is before the loop so it doesnt show again every time the menu comes back
+    print(HOME_BASE)
+
     ## the while loop keeps the player at the home base until they leave or quit
     ## it is indented so it is inside homebase and only runs when homebase is called
     ## True with a capital T means the loop never stops by itself, only break or exit() can stop it
@@ -170,3 +195,25 @@ def homebase(player):
                 print("You quit the game.")
                 ## break leaves the while loop so homebase ends
                 break
+
+## ------------------------------------------------------------
+## where does break send the player?
+## ------------------------------------------------------------
+## break ends the while loop it is inside
+## python then carries on from the first line after that loop
+## in every function in this file nothing comes after the loop, so the function ends
+## when a function ends python goes back to the line that called it and carries on from there
+##
+## firstFight  - 2. Run         -> the fight ends, goes back to whoever called firstFight
+## SecondFight - 3. Run         -> the fight ends, goes back to whoever called SecondFight
+## homebase    - 2. Next fight  -> homebase ends, goes back to whoever called homebase
+## homebase    - 4. Quit        -> same as Next fight for now
+##
+## so break does not pick where the player goes
+## the order of the lines in Main.py decides what happens next e.g.
+##
+##     Levels.firstFight(player, Enemies.goblin)                  ## the fight starts here
+##     Levels.homebase(player)                                    ## running from the fight lands here
+##     Levels.SecondFight(player, Enemies.goblin, Items.potion)   ## next fight (or quit) at home base lands here
+##
+## right now Main.py only shows the title screen, so after any break the game just ends

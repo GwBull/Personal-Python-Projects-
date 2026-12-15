@@ -168,5 +168,5 @@ def homebase(player):
             case "4":
                 ## tell the player the game is closing
                 print("You quit the game.")
-                ## exit() closes the whole game, break would only leave the home base
-                exit()
+                ## break leaves the while loop so homebase ends
+                break

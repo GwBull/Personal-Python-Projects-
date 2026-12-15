@@ -23,6 +23,10 @@ class Character:
         self.attack = attack
         ## how much damage the character blocks when it gets hit
         self.defense = defense
+        ## how much gold the character has to spend in the shop
+        self.gold = 50
+        ## a list of the items the character has bought, it starts empty
+        self.inventory = []
     ## construct a character with stats based on the class type
 
     ## a function inside a class is called a method

@@ -8,6 +8,10 @@ import Enemies
 
 import Items
 
+import Levels
+
+import Misc
+
 ## this is the first fight
 ## player is the players character and Enemy is the type of enemy to fight e.g. Enemies.goblin
 def firstFight(player, Enemy):
@@ -91,17 +95,19 @@ def SecondFight(player, Enemy,potion):
                 print(f"You use a {potion.name} and heal for {potion.health} health!")
             ## 3 runs away
             case "3":
-                print("You run away!")
+                print("You run away!(this will take you back to the home base)")
                 ## break leaves the while loop so the fight ends
                 break
 
 ## start the game at the home base, where the player can rest or go to the next fight\
 ## this will hapen after every fight if the player chooses to go back to the home base, so it is a function that can be called from anywhere
-def homebase(player):
+def homebase(player,):
     print("You are at the home base.")
     print(f"Your health: {player.health}")
     print("1. Rest(this will heal you for 10 health)")
     print("2. Go to the next fight")
+    print("3. buy items(in the shop )")
+    print("4. Quit the game")
     choice = input("Choose an action: ")
 
 while true:
@@ -111,4 +117,12 @@ while true:
             print(f"You rest and heal for 10 health! Your health is now {player.health}.")
         case "2":
             print("You leave the home base and go to the next fight.")
-            boolean = False
+            break
+        
+        case"3":
+            print("You go to the shop.")
+            Levels.entershop(player)
+
+        case "4":
+                print("You quit the game.")
+                break

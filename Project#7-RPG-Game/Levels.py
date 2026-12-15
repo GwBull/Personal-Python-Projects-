@@ -94,3 +94,21 @@ def SecondFight(player, Enemy,potion):
                 print("You run away!")
                 ## break leaves the while loop so the fight ends
                 break
+
+## start the game at the home base, where the player can rest or go to the next fight\
+## this will hapen after every fight if the player chooses to go back to the home base, so it is a function that can be called from anywhere
+def homebase(player):
+    print("You are at the home base.")
+    print(f"Your health: {player.health}")
+    print("1. Rest(this will heal you for 10 health)")
+    print("2. Go to the next fight")
+    choice = input("Choose an action: ")
+
+while true:
+    match choice:
+        case "1":
+            player.health += 10
+            print(f"You rest and heal for 10 health! Your health is now {player.health}.")
+        case "2":
+            print("You leave the home base and go to the next fight.")
+            boolean = False

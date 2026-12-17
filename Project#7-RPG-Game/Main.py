@@ -2,11 +2,19 @@
 ## the r before the quotes makes it a "raw string" so Python doesn't
 ## treat the backslashes \ in the art as special characters
 
+from turtle import home
+
 import Character 
 
 import Enemies
 
 import Items
+
+import random
+
+import Misc
+
+import Levels
 
 LOGO = r"""
     ____  ___  ______________    ______   ____  __  ___________________
@@ -22,3 +30,7 @@ def show_title():
     print(LOGO)
     input("                      Press Enter to begin...")
 
+Charecter.get_stats()
+## this prints outcharecter stats to the console, it will look like this:
+## {'name': 'Hero', 'health': 100, 'attack': 20,
+Levels.homebase(player)

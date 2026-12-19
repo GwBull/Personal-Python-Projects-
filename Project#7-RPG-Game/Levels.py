@@ -279,7 +279,16 @@ def thirdfight(player, Enemy, potion):
         ## if the enemy is still alive it hits back
         if enemy.health > 0:
             damage = enemy.attack_player(player)
-            print(f"The {enemy)
+            print(f"The {enemy.name} attacks you for {damage} damage!")
+
+    ## if the player is still alive they won
+    if enemy.health > 0:
+        print("You won the fight!")
+        return "won"
+    ## if the player is dead they lost
+    else:
+        print("You lost the fight!")
+        return "lost"
 
 ## ------------------------------------------------------------
 ## break vs return - where does the player go?

@@ -1,6 +1,9 @@
 ## this file has all the enemies the player can fight in the game
 ## other files use them by importing this file e.g. import Enemies in Levels.py
 
+## random lets the enemy do a different amount of damage each hit
+import random
+
 
 ## this is the main enemies class, every enemy in the game is built from this
 ## a class is like a blueprint, it says what every enemy needs to have
@@ -20,6 +23,25 @@ class enemies:
         self.attack_power = attack_power
         ## how much damage the enemy blocks when it gets hit
         self.defense = defense
+
+    ## this runs when the enemy gets hit, it works the same as take_damage in Character.py
+    ## because it is in the parent class, goblins, orcs and dragons all get it too
+    def take_damage(self, damage):
+        ## take the damage away from the enemies health
+        self.health -= damage
+        ## give back how much damage was taken
+        return damage
+
+    ## this runs when the enemy hits the player back
+    ## player is the players character from Character.py
+    def attack_player(self, player):
+        ## import random has to be at the top of the file for this to work
+        ## pick a random number between 0 and the enemies attack power
+        damage_dealt = random.randint(0, self.attack_power)
+        ## tell the player to take that damage by calling take_damage in Character.py
+        player.take_damage(damage_dealt)
+        ## give back how much damage was dealt so we can print it
+        return damage_dealt
 
 
 ## goblin is a type of enemy so it has (enemies) in the brackets

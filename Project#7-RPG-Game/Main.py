@@ -63,6 +63,48 @@ def create_random_character():
 show_title()
 ## make the player with random stats and save them in player
 player = create_random_character()
-## send the player to the home base
-Levels.homebase(player)
-## starts the player at home base 
+
+## level keeps track of which fight the player is up to, it starts at 1
+level = 1
+
+## the game loop, every time round the player goes to the home base then to a fight
+while True:
+    ## send the player to the home base, it gives back "fight" or "quit"
+    choice = Levels.homebase(player)
+
+    ## == checks if two things are the same
+    ## if the player picked quit, break leaves the game loop and the game ends
+    if choice == "quit":
+        break
+
+    ## pick the fight for the level the player is on
+    ## each fight gives back "won", "lost" or "ran" and we save it in result
+    match level:
+        ## level 1 is a goblin, the easiest enemy
+        case 1:
+            result = Levels.firstFight(player, Enemies.goblin)
+        ## level 2 is an orc, and the player can use a potion
+        case 2:
+            result = Levels.SecondFight(player, Enemies.orc, Items.potion)
+        ## level 3 is the dragon, the boss
+        case 3:
+            result = Levels.SecondFight(player, Enemies.dragon, Items.potion)
+
+    ## if the player lost the game is over
+    if result == "lost":
+        print("GAME OVER")
+        break
+
+    ## if the player won they move up to the next level
+    if result == "won":
+        ## += 1 adds one, so level 1 becomes level 2
+        level += 1
+        ## there are only 3 levels, so beating level 3 wins the game
+        if level > 3:
+            print("You beat the dragon and won the game!")
+            break
+
+    ## if the player ran away nothing changes, so they go back to the home base and try the same level again
+
+## this runs once the game loop has ended
+print("Thanks for playing!")

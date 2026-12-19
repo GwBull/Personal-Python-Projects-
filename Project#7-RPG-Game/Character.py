@@ -50,31 +50,23 @@ class Character:
     ## print(hero.health)  # Output: 100
 
     ## this runs when the character gets hit
-    ## damage is the most damage the attacker can do
+    ## damage is how much damage the hit does, the attacker has already picked the random number
     def take_damage(self, damage):
-        ## random.randint(0, damage) picks a random whole number between 0 and damage
-        ## random. means use the randint function from the random import at the top
-        ## randint means random integer (integer = whole number, no decimals)
-        ## the first number is the lowest it can pick and the second is the highest
-        ## both ends count, so random.randint(0, 10) can give 0, 1, 2 ... all the way up to 10
-        ## e.g. if damage is 10 one hit might do 3 and the next might do 8
-        ## the brackets with , 0 at the end make a tuple, which is two values stuck together like (3, 0)
-        ## NOTE: a tuple cant be taken away from health so this line causes an error at the moment
-        damage_taken = (random.randint(0, damage), 0)
-        ## -= means take away and save, so this is the same as self.health = self.health - damage_taken
-        self.health -= damage_taken
+        ## -= means take away and save, so this is the same as self.health = self.health - damage
+        self.health -= damage
         ## give back how much damage was taken so we can print it
-        return damage_taken
+        return damage
 
     ## this runs when the character attacks an enemy
     ## enemy is the enemy being attacked e.g. a goblin from Enemies.py
     def attack_enemy(self, enemy):
-        ## pick a random number between 0 and the characters attack
-        ## e.g. if self.attack is 20 it picks anything from 0 to 20
-        ## NOTE: the , 0 makes this a tuple too, same as in take_damage
-        damage_dealt = (random.randint(0, self.attack), 0)
-        ## tell the enemy to take that damage by calling the enemies take_damage method
-        ## NOTE: the enemies class in Enemies.py doesnt have a take_damage method yet so this causes an error
+        ## random.randint(0, self.attack) picks a random whole number between 0 and the characters attack
+        ## random. means use the randint function from the random import at the top
+        ## randint means random integer (integer = whole number, no decimals)
+        ## both ends count, so if self.attack is 20 it can pick anything from 0 to 20
+        ## there is no , 0 on the end any more, that made a tuple like (3, 0) which cant be taken away from health
+        damage_dealt = random.randint(0, self.attack)
+        ## tell the enemy to take that damage by calling the enemies take_damage method in Enemies.py
         enemy.take_damage(damage_dealt)
         ## give back how much damage was dealt so we can print it
         return damage_dealt

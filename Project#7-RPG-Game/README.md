@@ -1,35 +1,39 @@
 # Project #7 – RPG Game 🚧 *(In progress)*
 
-A text-based RPG (role-playing game) played in the command line, written in Python. You play as a character, fight enemies, rest at a home base and spend gold in a shop.
+A text-based RPG (role-playing game) played in the command line, written in Python. You start with random stats, then go between a home base and three fights, each harder than the last, until you beat the dragon or get defeated.
 
-## Features so far
+## How the game works
 
-- A character with health, attack and defence stats, plus gold and an inventory
-- Two turn-based fights: attack or run, and the second fight also lets you drink a potion
-- A home base where you can rest to heal, visit the shop, go to the next fight or quit
-- A shop where you spend gold on potions, swords and shields
+1. A title screen, then you name your character and get random health, attack and defense.
+2. At the **home base** you can rest to heal, visit the **shop**, go to the next fight or quit.
+3. Each fight is turn-based: you attack (or drink a potion), then the enemy hits back.
+   - **Win:** you get 20 gold and move up to the next level.
+   - **Run away:** you go back to the home base and can try the same level again.
+   - **Lose:** game over.
+4. The levels are **Goblin**, then **Orc**, then **Dragon** (the boss). Beat the dragon to win.
 
 ## Still to do
 
-- Make the fights use the real enemy (`enemy`) instead of the blueprint (`Enemy`)
-- Create the player in `Main.py` and run the levels in order (right now `Main.py` only shows the title screen)
-- Make items like swords and shields actually change your stats
-- Win or lose depending on how you play
+- Make swords and shields actually change your stats
+- Use defense to block some damage
+- Make potions run out when you use them in a fight
 
 ## Project structure
 
+Each part of the game has its own folder with its own README explaining what's inside.
+
 ```
 Project#7-RPG-Game/
-├── Main.py         # starts the game – run this file
-├── Character.py    # the player's character
-├── Enemies.py      # the enemies you fight
-├── Items.py        # items like potions and weapons
-├── Levels.py       # the fights and the home base
-├── Misc.py         # extra parts of the game, like the shop
-└── README.md       # this file
+├── Main.py           # starts the game – run this file
+├── Character/        # the player's character
+├── Enemies/          # the enemies you fight
+├── Items/            # potions, swords and shields
+├── Levels/           # the fights and the home base
+├── Misc/             # extra parts of the game, like the shop
+└── README.md         # this file
 ```
 
-Each part of the game lives in its own file, the same way the tools did in my Network Toolkit project. `Main.py` imports what it needs from the other files.
+Each folder also has an `__init__.py` file. It makes the folder work like the old single file did, so `Main.py` can still write `import Character` and use `Character.Character(...)`.
 
 ## How to run
 
@@ -43,9 +47,11 @@ This game only uses Python itself, so there's nothing extra to install.
 
 ## What I'm learning
 
-- Using classes to build the character, enemies and items (the same idea as `QuizBrain` in Project #5)
-- Splitting a game into several files and importing between them, e.g. `Misc.entershop(player)`
+- Using classes to build the character, enemies and items, including inheritance (`goblin` is built from `enemies`)
+- Splitting a game into several files and folders and importing between them, e.g. `Misc.entershop(player)`
 - Passing the same `player` into each function so health, gold and items carry over
-- Game loops with `while True`, and leaving them with `break`
+- Game loops with `while True`
+- The difference between `break` (leave a loop) and `return` (leave a function and give back a value)
 - Making choices with `match`/`case`
+- Random numbers with `random.randint` for stats and damage
 - Indentation decides what is inside a function or loop

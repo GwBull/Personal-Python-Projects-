@@ -47,6 +47,8 @@ def create_random_character():
     ## use the Character blueprint from Character.py to make the real player
     ## the order has to match __init__ in Character.py: name, health, attack, defense
     player = Character.Character(name, health, attack, defense)
+    ## creates character with random stats and saves it in player
+
 
     ## show the player what they rolled
     print(f"\n{player.name}'s stats:")
@@ -65,7 +67,7 @@ show_title()
 player = create_random_character()
 
 ## level keeps track of which fight the player is up to, it starts at 1
-level = 1
+level = 0
 
 ## the game loop, every time round the player goes to the home base then to a fight
 while True:
@@ -98,7 +100,7 @@ while True:
     ## if the player won they move up to the next level
     if result == "won":
         ## += 1 adds one, so level 1 becomes level 2
-        level += 1
+        level = level
         ## there are only 3 levels, so beating level 3 wins the game
         if level > 3:
             print("You beat the dragon and won the game!")

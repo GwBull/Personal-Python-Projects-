@@ -223,7 +223,9 @@ def homebase(player):
             case "4":
                 ## tell the player the game is closing
                 print("You quit the game.")
+                print(f"Final health: {player.health}")
                 ## return ends homebase and gives back "quit" so Main.py knows to stop the game
+                print("Goodbye!")
                 return "quit"
 def thirdfight(player, Enemy, potion):
     ## make the real enemy from the blueprint

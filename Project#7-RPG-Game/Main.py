@@ -67,7 +67,7 @@ show_title()
 player = create_random_character()
 
 ## level keeps track of which fight the player is up to, it starts at 1
-level = 0
+level = 1
 
 ## the game loop, every time round the player goes to the home base then to a fight
 while True:
@@ -100,7 +100,7 @@ while True:
     ## if the player won they move up to the next level
     if result == "won":
         ## += 1 adds one, so level 1 becomes level 2
-        level = level
+        level += 1
         ## there are only 3 levels, so beating level 3 wins the game
         if level > 3:
             print("You beat the dragon and won the game!")

@@ -66,12 +66,9 @@ show_title()
 ## make the player with random stats and save them in player
 player = create_random_character()
 
-## level keeps track of which fight the player is up to, it starts at 1
-level = 1
-
 ## the game loop, every time round the player goes to the home base then to a fight
 while True:
-    ## send the player to the home base, it gives back "fight" or "quit"
+    ## send the player to the home base, it gives back the fight they picked ("1", "2" or "3") or "quit"
     choice = Levels.homebase(player)
 
     ## == checks if two things are the same
@@ -79,34 +76,39 @@ while True:
     if choice == "quit":
         break
 
-    ## pick the fight for the level the player is on
+    ## give result an empty value first
+    ## so if the player types something that isnt a fight, result still exists and the game doesnt crash
+    result = ""
+
+    ## pick the fight the player chose
+    ## they are text ("1") not numbers (1) because input always gives back text
     ## each fight gives back "won", "lost" or "ran" and we save it in result
-    match level:
-        ## level 1 is a goblin, the easiest enemy
-        case 1:
+    match choice:
+        ## 1 is a goblin, the easiest enemy
+        case "1":
             result = Levels.firstFight(player, Enemies.goblin)
-        ## level 2 is an orc, and the player can use a potion
-        case 2:
+        ## 2 is an orc, and the player can use a potion
+        case "2":
             result = Levels.SecondFight(player, Enemies.orc, Items.potion)
-        ## level 3 is the dragon, the boss
-        case 3:
+        ## 3 is the dragon, the boss
+        case "3":
             result = Levels.SecondFight(player, Enemies.dragon, Items.potion)
+        ## _ means anything else, so this runs if they typed something that isnt 1, 2 or 3
+        case _:
+            print("That isn't a fight, back to the home base.")
 
     ## if the player lost the game is over
     if result == "lost":
         print("GAME OVER")
         break
 
-    ## if the player won they move up to the next level
-    if result == "won":
-        ## += 1 adds one, so level 1 becomes level 2
-        level += 1
-        ## there are only 3 levels, so beating level 3 wins the game
-        if level > 3:
-            print("You beat the dragon and won the game!")
-            break
+    ## beating the dragon wins the game
+    ## and means both have to be true, so they have to win AND it has to be the dragon fight
+    if result == "won" and choice == "3":
+        print("You beat the dragon and won the game!")
+        break
 
-    ## if the player ran away nothing changes, so they go back to the home base and try the same level again
+    ## if the player won a different fight or ran away, they go back to the home base and can pick again
 
 ## this runs once the game loop has ended
 print("Thanks for playing!")

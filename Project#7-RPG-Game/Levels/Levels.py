@@ -190,7 +190,7 @@ def homebase(player):
         ## option 1 is to rest and heal
         print("1. Rest(this will heal you for 10 health)")
         ## option 2 is to leave and go to the next fight
-        print("2. Go to the next fight")
+        print("2. Choose a fight")
         ## option 3 is to go to the shop
         print("3. buy items(in the shop )")
         ## option 4 is to quit the game
@@ -206,12 +206,19 @@ def homebase(player):
                 player.health += 10
                 ## tell the player how much they healed and their new health
                 print(f"You rest and heal for 10 health! Your health is now {player.health}.")
-            ## 2 goes to the next fight
+            ## 2 lets the player pick which fight to go to
             case "2":
+                ## show the fights the player can pick
+                print("1. Goblin")
+                print("2. Orc")
+                print("3. Dragon")
+                ## wait for the player to type 1, 2 or 3 and save it in fight
+                fight = input("Which fight? ")
                 ## tell the player they are leaving
-                print("You leave the home base and go to the next fight.")
-                ## return ends homebase straight away and gives back "fight" so Main.py starts the next fight
-                return "fight"
+                print("You leave the home base and go to the fight.")
+                ## return ends homebase straight away and gives back the fight they picked e.g. "1"
+                ## Main.py uses this to start the right fight
+                return fight
             ## 3 opens the shop
             case "3":
                 ## tell the player they are going to the shop

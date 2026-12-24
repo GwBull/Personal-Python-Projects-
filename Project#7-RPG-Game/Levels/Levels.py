@@ -243,7 +243,6 @@ def thirdfight(player, Enemy, potion):
         print(f"Your health: {player.health}")
         ## show the enemys health
         print(f"{enemy.name} health: {enemy.health}")
-
         ## this fight has 3 choices because you can also use a potion
         ## option 1 is to attack
         print("1. Attack")
